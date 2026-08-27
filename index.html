@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerTrack — Job Application Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><span>✓</span> CareerTrack</div>
+  <nav><a href="#dashboard">Dashboard</a><a href="#applications">Applications</a><a href="#about">About</a></nav>
+  <button class="add-top" onclick="openForm()">+ Add Application</button>
+</header>
+
+<main>
+<section class="hero" id="dashboard">
+  <div>
+    <p class="eyebrow">TASK 10 · JOB APPLICATION TRACKER</p>
+    <h1>Stay on top of<br><i>your job search.</i></h1>
+    <p>Keep every application organized in one place. Track companies, roles, dates, statuses and your progress.</p>
+  </div>
+  <div class="hero-note"><span>📋</span><div><b>Application tracker</b><small>Everything in one view.</small></div></div>
+</section>
+
+<section class="stats">
+  <div class="stat"><span class="stat-icon total">▣</span><div><small>Total Applications</small><strong id="total">0</strong></div></div>
+  <div class="stat"><span class="stat-icon applied">↗</span><div><small>Applied</small><strong id="applied">0</strong></div></div>
+  <div class="stat"><span class="stat-icon interview">◎</span><div><small>Interviews</small><strong id="interview">0</strong></div></div>
+  <div class="stat"><span class="stat-icon offer">★</span><div><small>Offers</small><strong id="offer">0</strong></div></div>
+  <div class="stat"><span class="stat-icon rejected">×</span><div><small>Rejected</small><strong id="rejected">0</strong></div></div>
+</section>
+
+<section class="applications" id="applications">
+  <div class="section-head">
+    <div><p class="eyebrow">YOUR APPLICATIONS</p><h2>Application Board</h2></div>
+    <button class="add-btn" onclick="openForm()">+ Add Application</button>
+  </div>
+  <div class="toolbar">
+    <div class="search"><span>⌕</span><input id="search" placeholder="Search company or job title..." oninput="render()"></div>
+    <select id="statusFilter" onchange="render()">
+      <option value="All">All Statuses</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option>
+    </select>
+    <select id="sortBy" onchange="render()">
+      <option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="company">Company A–Z</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>COMPANY</th><th>JOB TITLE</th><th>APPLIED DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+      <tbody id="appTable"></tbody>
+    </table>
+    <div id="empty" class="empty">No applications found.<br><button onclick="openForm()">Add your first application →</button></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div><p class="eyebrow">PROJECT FEATURES</p><h2>Organize. Track.<br>Get hired.</h2></div>
+  <div class="features"><p>✓ Add and store job applications</p><p>✓ Search by company or job title</p><p>✓ Filter by application status</p><p>✓ Edit or delete existing applications</p><p>✓ View live application statistics</p><p>✓ Data persists using browser LocalStorage</p></div>
+</section>
+</main>
+
+<footer><div class="logo"><span>✓</span> CareerTrack</div><p>Task 10 · HTML · CSS · JavaScript · 2026</p></footer>
+
+<div class="modal" id="formModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeForm()">×</button>
+    <p class="eyebrow" id="formEyebrow">NEW APPLICATION</p>
+    <h2 id="formTitle">Add Job Application</h2>
+    <form id="appForm">
+      <input type="hidden" id="editId">
+      <label>Company Name<input id="company" required placeholder="e.g. Google"></label>
+      <label>Job Title<input id="jobTitle" required placeholder="e.g. Frontend Developer"></label>
+      <div class="grid">
+        <label>Applied Date<input type="date" id="date" required></label>
+        <label>Status<select id="formStatus"><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></label>
+      </div>
+      <label>Notes <span class="optional">(optional)</span><textarea id="notes" placeholder="Interview details, recruiter contact, next steps..."></textarea></label>
+      <div class="form-actions"><button type="button" class="cancel" onclick="closeForm()">Cancel</button><button type="submit" class="save">Save Application</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="deleteModal">
+  <div class="modal-box small">
+    <button class="close" onclick="closeDelete()">×</button>
+    <div class="delete-icon">!</div><h2>Delete application?</h2>
+    <p>This application will be permanently removed from your tracker.</p>
+    <div class="form-actions"><button class="cancel" onclick="closeDelete()">Cancel</button><button class="delete-btn" onclick="confirmDelete()">Delete</button></div>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
